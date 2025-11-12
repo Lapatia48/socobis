@@ -1,0 +1,53 @@
+docker pull wnameless/oracle-xe-11g-r2
+
+docker run -d --name oracle11g -p 1521:1521 wnameless/oracle-xe-11g-r2
+
+docker exec -it oracle11g bash
+
+su - oracle
+
+sqlplus sys/oracle as sysdba
+
+CREATE USER socobisprod IDENTIFIED BY socobisprod;
+
+
+GRANT CONNECT, RESOURCE, DBA TO socobisprod;
+GRANT CREATE SESSION TO socobisprod;
+GRANT UNLIMITED TABLESPACE TO socobisprod;
+GRANT IMP_FULL_DATABASE TO socobisprod;
+GRANT EXP_FULL_DATABASE TO socobisprod;
+
+-- Privilèges supplémentaires pour être sûr
+GRANT CREATE ANY TABLE TO socobisprod;
+GRANT CREATE ANY INDEX TO socobisprod;
+GRANT CREATE ANY SEQUENCE TO socobisprod;
+GRANT CREATE ANY TRIGGER TO socobisprod;
+GRANT CREATE ANY PROCEDURE TO socobisprod;
+GRANT CREATE ANY VIEW TO socobisprod;
+
+-- Quotas illimités
+ALTER USER socobisprod QUOTA UNLIMITED ON USERS;
+ALTER USER socobisprod QUOTA UNLIMITED ON SYSTEM;
+
+-- Créer/réactiver le directory
+CREATE OR REPLACE DIRECTORY dump_dir AS '/tmp';
+GRANT READ, WRITE ON DIRECTORY dump_dir TO socobisprod;
+quit;
+
+!!patch avec py
+
+docker cp "L:\cours\prog\S5\socobis\socobis_20251107\socobis_patched.dmp" oracle11g:/tmp/socobis.dmp
+docker exec -it oracle11g bash
+imp socobisprod/socobisprod file=/tmp/socobis.dmp full=y ignore=y commit=y buffer=10485760 show=y
+select table_name FROM all_tables;
+
+
+    //standalone(datasource), oracledriverjar, apjproperties
+    //compilation
+
+    ant -f build.xml clean
+ant -f build.xml -Ddeploy.dir="C:/wildfly-10.0.0.Final/wildfly-10.0.0.Final/standalone/deployments Ddeploy"
+
+
+    cd C:\servers\wildfly-10.0.0.Final\bin
+    standalone.bat
