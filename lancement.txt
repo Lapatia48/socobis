@@ -45,9 +45,10 @@ select table_name FROM all_tables;
     //standalone(datasource), oracledriverjar, apjproperties
     //compilation
 
-    ant -f build.xml clean
+!!!!!!----------JAVA 8-------------!!!!!
+
+cd C:\servers\wildfly-10.0.0.Final\bin
+standalone.bat
+
 ant -f build.xml -Ddeploy.dir="C:/wildfly-10.0.0.Final/wildfly-10.0.0.Final/standalone/deployments Ddeploy"
 
-
-    cd C:\servers\wildfly-10.0.0.Final\bin
-    standalone.bat
