@@ -84,6 +84,14 @@ try{
                             <% } %>
                             <a class="btn btn-tertiary pull-right"  href="${pageContext.request.contextPath}/ExportPDF?action=fiche_bl&id=<%=request.getParameter("id")%>" >Imprimer</a>
 
+
+                            <% if(blf.getEtat() >= ConstanteEtat.getEtatValider()) { %>
+                            <a class="btn btn-warning pull-right"  href="<%= lien + "?but="+ pageModif +"&acte=update&id=" + id%>" style="margin-right: 10px">&Eacute;changer des produits</a>
+
+                            <% } %>
+
+
+
                             <% if(blf.getEtat() >= ConstanteEtat.getEtatValider()){
                                 if(blf.getIdvente()==null||blf.getIdvente().compareTo("")==0) {
                             %>
